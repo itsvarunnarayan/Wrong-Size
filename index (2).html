@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wrong Size 👕 — The Tee Confessional</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F0E8;
+    --ink: #1A1A1A;
+    --accent: #C84B31;
+    --gold: #D4A843;
+    --green: #2D5016;
+    --muted: #8A7D6B;
+    --card: #FEFCF7;
+    --border: #E0D8C8;
+    --pill-bg: #EDEAE0;
+    --pill-hover: #C84B31;
+    --progress-h: 3px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: var(--progress-h);
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+    z-index: 100;
+  }
+
+  header {
+    position: fixed;
+    top: var(--progress-h); left: 0; right: 0;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand span { color: var(--accent); }
+
+  .q-counter {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  #landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 24px 60px;
+    text-align: center;
+    position: relative;
+  }
+
+  .landing-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+
+  #landing h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 8vw, 80px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+
+  #landing h1 .line2 { color: var(--accent); }
+
+  #landing p.sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .malayali-note {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+
+  .start-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: transform 0.15s, background 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .start-btn::after { content: ' →'; }
+  .start-btn:hover { background: #A83825; transform: translateY(-2px); }
+
+  .brand-stamp {
+    position: absolute;
+    bottom: 32px;
+    right: 32px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--border);
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  .tee-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 280px;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 0;
+    user-select: none;
+  }
+
+  #form-container {
+    display: none;
+    min-height: 100vh;
+    padding-top: 70px;
+  }
+
+  .question-slide {
+    display: none;
+    min-height: calc(100vh - 70px);
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px 100px;
+    flex-direction: column;
+    animation: fadeUp 0.4s ease forwards;
+  }
+
+  .question-slide.active { display: flex; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-wrap { max-width: 640px; width: 100%; }
+
+  .q-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .q-num::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 30px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .q-text {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+
+  .q-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  .option-pill {
+    background: var(--pill-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 40px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+    line-height: 1.4;
+  }
+
+  .option-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .option-pill.selected { background: var(--accent); border-color: var(--accent); color: white; font-weight: 500; }
+
+  .options.stack { flex-direction: column; gap: 8px; }
+
+  .options.stack .option-pill {
+    border-radius: 8px;
+    padding: 14px 20px;
+    font-size: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .options.stack .option-pill .emoji { font-size: 18px; flex-shrink: 0; }
+
+  .scale-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .scale-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+    background: var(--pill-bg);
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .scale-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .scale-btn.selected { background: var(--accent); border-color: var(--accent); color: white; }
+
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .q-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--border);
+    padding: 12px 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 32px;
+  }
+
+  .q-input::placeholder { color: var(--border); }
+  .q-input:focus { border-color: var(--accent); }
+
+  .q-nav { display: flex; align-items: center; gap: 12px; }
+
+  .btn-next {
+    background: var(--ink);
+    color: white;
+    border: none;
+    padding: 13px 32px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.15s;
+    text-transform: uppercase;
+  }
+
+  .btn-next:hover { background: var(--accent); transform: translateY(-1px); }
+
+  .btn-back {
+    background: transparent;
+    color: var(--muted);
+    border: 1.5px solid var(--border);
+    padding: 12px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-back:hover { color: var(--ink); border-color: var(--ink); }
+
+  .section-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+
+  .q-error {
+    font-size: 13px;
+    color: var(--accent);
+    font-style: italic;
+    margin-top: -20px;
+    margin-bottom: 20px;
+    opacity: 0;
+    transition: opacity 0.2s;
+    min-height: 18px;
+  }
+
+  .q-error.visible { opacity: 1; }
+
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20%      { transform: translateX(-6px); }
+    40%      { transform: translateX(6px); }
+    60%      { transform: translateX(-4px); }
+    80%      { transform: translateX(4px); }
+  }
+
+  .shake { animation: shake 0.35s ease; }
+
+  @media (max-width: 480px) {
+    header { padding: 16px 20px; }
+    .scale-btn { width: 38px; height: 38px; font-size: 14px; }
+    #landing h1 { letter-spacing: -1px; }
+    .brand-stamp { display: none; }
+  }
+
+  /* THANK YOU */
+  .ty-card { max-width: 520px; width: 100%; }
+  .ty-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .ty-h {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(34px, 6vw, 56px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--ink);
+  }
+  .ty-h span { color: var(--accent); }
+  .ty-body { font-size: 15px; color: var(--muted); line-height: 1.75; margin-bottom: 8px; }
+  .ty-divider { width: 40px; height: 2px; background: var(--border); margin: 32px auto; border-radius: 2px; }
+  .cta-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .cta-headline {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(20px, 3.5vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .cta-sub { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 28px; font-style: italic; }
+  .cta-input-row { display: flex; gap: 8px; max-width: 420px; margin: 0 auto 16px; }
+  .cta-email {
+    flex: 1;
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    padding: 13px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .cta-email:focus { border-color: var(--accent); }
+  .cta-email::placeholder { color: var(--border); }
+  .cta-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .cta-btn:hover { background: #A83825; transform: translateY(-1px); }
+  .cta-note { font-size: 11px; color: var(--muted); font-style: italic; margin-top: 4px; }
+  .ty-footer { margin-top: 40px; font-size: 12px; color: var(--border); font-style: italic; }
+  #cta-done { display: none; flex-direction: column; align-items: center; gap: 8px; }
+  #cta-done .done-icon { font-size: 36px; }
+  #cta-done p { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: var(--ink); }
+  #cta-done span { font-size: 13px; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+</style>
+</head>
+<body>
+
+
+<form id="netlify-form" name="wrong-size-survey" netlify action="/" method="POST" style="display:none">
+  <input type="hidden" name="form-name"          value="wrong-size-survey">
+  <input type="hidden" id="f-q1"                 name="q1_name">
+  <input type="hidden" id="f-q2"                 name="q2_tee_count">
+  <input type="hidden" id="f-q3"                 name="q3_best_tee">
+  <input type="hidden" id="f-q4"                 name="q4_tee_personality">
+  <input type="hidden" id="f-q5"                 name="q5_where_you_buy">
+  <input type="hidden" id="f-q6"                 name="q6_price_range">
+  <input type="hidden" id="f-q7"                 name="q7_fabric_care">
+  <input type="hidden" id="f-q8"                 name="q8_sizing_fit">
+  <input type="hidden" id="f-q9"                 name="q9_bad_purchase">
+  <input type="hidden" id="f-q10"                name="q10_nothing_to_wear">	
+  <input type="hidden" id="f-q11"                name="q11_brand_complaint">
+  <input type="hidden" id="f-q12"                name="q12_graphic_tees">
+  <input type="hidden" id="f-q13"                name="q13_dream_tee">
+  <input type="hidden" id="f-q14"                name="q14_fix_one_thing">
+  <input type="hidden" id="f-email"              name="email">
+</form>
+
+<div id="progress-bar"></div>
+
+<header>
+  <div class="brand">Wrong <span>Size</span> 👕</div>
+  <div class="q-counter" id="q-counter"></div>
+</header>
+
+<!-- LANDING -->
+<div id="landing">
+  <div class="tee-bg">👕</div>
+  <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;">
+    <div class="landing-tag">A Bangalore Tee Investigation</div>
+    <h1>
+      Wrong<br>
+      <span class="line2">Size.</span>
+    </h1>
+    <p class="sub">
+      Two guys in Bangalore who've been burnt by tees that never fit right. Wrong Size is our way of fixing that — for real, for everyone. Takes 3 minutes. Tell us what you actually think.
+    </p>
+    <p class="malayali-note">Wrong Size — because that's what every tee has been so far. ✂️</p>
+    <button class="start-btn" onclick="startForm()">okay let's go</button>
+  </div>
+  <div class="brand-stamp">Bangalore · 2025</div>
+</div>
+
+<!-- FORM -->
+<div id="form-container">
+
+  <!-- Q1 -->
+  <div class="question-slide" id="q1">
+    <div class="q-wrap">
+      <div class="q-num">01</div>
+      <div class="q-text">hey, what do we call you?</div>
+      <div class="q-sub">we're two guys building something, not a survey tool. just want to know who we're talking to.</div>
+      <input type="text" class="q-input" id="ans1" placeholder="your name..." autocomplete="off">
+      <div class="q-nav">
+        <button class="btn-next" onclick="next(1)">nice, let's go →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-slide" id="q2">
+    <div class="q-wrap">
+      <div class="section-tag">the tee collection</div>
+      <div class="q-num">02</div>
+      <div class="q-text">okay so how many tees do you actually own right now?</div>
+      <div class="q-sub">bragging is allowed. hoarding is also allowed. no judgment at all.</div>
+      <div class="options" id="ans2">
+        <div class="option-pill" onclick="selectOption(this, 'ans2')">1–5, I'm a minimalist</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans2')">6–10, a healthy amount</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans2')">11–20, I have a system</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans2')">21–30, it's a lifestyle</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans2')">30+, I stopped counting</div>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="back(2)">←</button>
+        <button class="btn-next" onclick="next(2)">continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-slide" id="q3">
+    <div class="q-wrap">
+      <div class="section-tag">the good memory</div>
+      <div class="q-num">03</div>
+      <div class="q-text">think of the best tee you've ever owned. what made it so good?</div>
+      <div class="q-sub">the one you kept reaching for. you know the one.</div>
+      <div class="options stack" id="ans3">
+        <div class="option-pill" onclick="selectOption(this, 'ans3')"><span class="emoji">🤌</span>the fit was just perfect. felt like it was made for me.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans3')"><span class="emoji">🧈</span>the fabric was so soft it felt like wearing nothing.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans3')"><span class="emoji">🎨</span>the colour or design. I always got compliments.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans3')"><span class="emoji">💪</span>survived everything — multiple washes, wore it everywhere, still looked great.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans3')"><span class="emoji">🌬️</span>felt cool and breezy even in Bangalore heat. rare.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans3')"><span class="emoji">🤷</span>honestly I don't know. it just felt right. can't explain it.</div>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="back(3)">←</button>
+        <button class="btn-next" onclick="next(3)">continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-slide" id="q4">
+    <div class="q-wrap">
+      <div class="section-tag">your tee personality</div>
+      <div class="q-num">04</div>
+      <div class="q-text">when you're not overthinking it, what kind of tee do you actually gravitate to?</div>
+      <div class="q-sub">not what looks good on paper. what you actually end up buying.</div>
+      <div class="options" id="ans4">
+        <div class="option-pill" onclick="selectOption(this, 'ans4')">plain solid, no logo, no fuss</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans4')">a graphic that says something about me</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans4')">oversized, relaxed, comfortable above all</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans4')">fitted, clean, put-together</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans4')">vintage washed, worn-in feel</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans4')">honestly whatever's clean and nearby</div>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="back(4)">←</button>
+        <button class="btn-next" onclick="next(4)">continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-slide" id="q5">
+    <div class="q-wrap">
+      <div class="section-tag">the shopping habit</div>
+      <div class="q-num">05</div>
+      <div class="q-text">where do you usually end up buying your tees from?</div>
+      <div class="q-sub">pick everything that's true. we won't judge any combination.</div>
+      <div class="options" id="ans5">
+        <div class="option-pill" onclick="selectOption(this, 'ans5')">Myntra / Ajio</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans5')">Amazon / Flipkart</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans5')">brand websites directly</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans5')">Instagram D2C brands</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans5')">physical stores / malls</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans5')">Commercial Street or local markets</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans5')">thrift / secondhand</div>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="back(5)">←</button>
+        <button class="btn-next" onclick="next(5)">continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-slide" id="q6">
+    <div class="q-wrap">
+      <div class="section-tag">the price thing</div>
+      <div class="q-num">06</div>
+      <div class="q-text">what price range do you usually end up spending on a tee?</div>
+      <div class="q-sub">not what you wish you spent. what actually happens at checkout.</div>
+      <div class="options" id="ans6">
+        <div class="option-pill" onclick="selectOption(this, 'ans6')">under ₹300 — why spend more</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans6')">₹300–600 — my usual zone</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans6')">₹600–1000 — if it's worth it</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans6')">₹1000–1500 — I expect a lot at this price</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans6')">₹1500+ — only for something special</div>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="back(6)">←</button>
+        <button class="btn-next" onclick="next(6)">continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-slide" id="q7">
+    <div class="q-wrap">
+      <div class="section-tag">the fabric thing</div>
+      <div class="q-num">07</div>
+      <div class="q-text">how much do you actually care about what your tee is made of?</div>
+      <div class="q-sub">1 = as long as it covers me / 10 = I check the label before I check the price</div>
+      <div class="scale-wrap" id="ans7">
+        <button class="scale-btn" onclick="selectScale(this, 'ans7')">1</button>
+        <button class="scale-btn" onclick="selectScale(this, 'ans7')">2</button>
+        <button class="scale-btn" onclick="selectScale(this, 'ans7')">3</button>
+        <button class="scale-btn" onclick="selectScale(this, 'ans7')">4</button>
+        <button class="scale-btn" onclick="selectScale(this, 'ans7')">5</button>
+        <button class="scale-btn" onclick="selectScale(this, 'ans7')">6</button>
+        <button class="scale-btn" onclick="selectScale(this, 'ans7')">7</button>
+        <button class="scale-btn" onclick="selectScale(this, 'ans7')">8</button>
+        <button class="scale-btn" onclick="selectScale(this, 'ans7')">9</button>
+        <button class="scale-btn" onclick="selectScale(this, 'ans7')">10</button>
+      </div>
+      <div class="scale-labels">
+        <span>don't care at all</span>
+        <span>I have opinions on GSM</span>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="back(7)">←</button>
+        <button class="btn-next" onclick="next(7)">continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-slide" id="q8">
+    <div class="q-wrap">
+      <div class="section-tag">okay real talk now</div>
+      <div class="q-num">08</div>
+      <div class="q-text">but honestly — do S M L XL sizes ever actually fit you properly?</div>
+      <div class="q-sub">Indian bodies are built different. it's not you, it's the sizing chart.</div>
+      <div class="options stack" id="ans8">
+        <div class="option-pill" onclick="selectOption(this, 'ans8')"><span class="emoji">😩</span>never. I'm always stuck between two sizes and unhappy in both.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans8')"><span class="emoji">🤏</span>chest and shoulders are okay, but around the stomach is always off.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans8')"><span class="emoji">📏</span>the size fits but the length is either too short or way too long.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans8')"><span class="emoji">🙂</span>I've made my peace with it. wrong-fitting tees are my normal.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans8')"><span class="emoji">✅</span>yeah, standard sizes work fine for me actually.</div>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="back(8)">←</button>
+        <button class="btn-next" onclick="next(8)">continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question-slide" id="q9">
+    <div class="q-wrap">
+      <div class="section-tag">the bad tee memory</div>
+      <div class="q-num">09</div>
+      <div class="q-text">what's the most annoying thing that's happened after buying a tee you were excited about?</div>
+      <div class="q-sub">we've all been let down. pick the one that stings the most.</div>
+      <div class="options stack" id="ans9">
+        <div class="option-pill" onclick="selectOption(this, 'ans9')"><span class="emoji">😮‍💨</span>size was totally off. XL came looking like a bedsheet.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans9')"><span class="emoji">🥺</span>colour faded after 2 washes. brand new for exactly one week.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans9')"><span class="emoji">😤</span>neck stretched out completely by day 3.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans9')"><span class="emoji">📦</span>shrank in the wash. now it fits my cousin's kid.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans9')"><span class="emoji">🥵</span>fabric felt rough and plasticky. in Bangalore heat. absolutely not.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans9')"><span class="emoji">🤡</span>honestly it was fine. I just keep choosing the wrong size every time.</div>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="back(9)">←</button>
+        <button class="btn-next" onclick="next(9)">yeah, continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question-slide" id="q10">
+    <div class="q-wrap">
+      <div class="section-tag">the nothing-to-wear situation</div>
+      <div class="q-num">10</div>
+      <div class="q-text">you have 15 tees but still open the cupboard and feel like you have nothing. when does this happen the most?</div>
+      <div class="q-sub">real question. we've all stood there for 10 minutes and picked the worst option.</div>
+      <div class="options stack" id="ans10">
+        <div class="option-pill" onclick="selectOption(this, 'ans10')"><span class="emoji">💻</span>WFH but there's a video call. need to look like I tried at least a little.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans10')"><span class="emoji">🏢</span>going to office but a formal shirt feels like too much for a regular day.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans10')"><span class="emoji">🍺</span>going out in Indiranagar. want to look decent without looking like I tried too hard.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans10')"><span class="emoji">🛒</span>just running errands. nothing fancy, just don't want to look like I gave up.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans10')"><span class="emoji">✈️</span>packing for a trip. one tee that works for everything. doesn't exist.</div>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="back(10)">←</button>
+        <button class="btn-next" onclick="next(10)">continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="question-slide" id="q11">
+    <div class="q-wrap">
+      <div class="section-tag">the one complaint</div>
+      <div class="q-num">11</div>
+      <div class="q-text">what's the one thing your current favourite tee brand still gets wrong?</div>
+      <div class="q-sub">if you don't have a favourite brand yet, tell us why — that's probably the most useful answer.</div>
+      <input type="text" class="q-input" id="ans11" placeholder="say it..." autocomplete="off">
+      <div class="q-nav">
+        <button class="btn-back" onclick="back(11)">←</button>
+        <button class="btn-next" onclick="next(11)">continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="question-slide" id="q12">
+    <div class="q-wrap">
+      <div class="section-tag">the design problem</div>
+      <div class="q-num">12</div>
+      <div class="q-text">what do you actually think about most graphic tees you see from Indian brands?</div>
+      <div class="q-sub">be honest. no brand reps in the room.</div>
+      <div class="options stack" id="ans12">
+        <div class="option-pill" onclick="selectOption(this, 'ans12')"><span class="emoji">😬</span>most feel off — either too try-hard western or that weird "proud Indian" airport vibe.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans12')"><span class="emoji">🤷</span>I want something with a cultural ref but not the kind that makes uncles proud.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans12')"><span class="emoji">😐</span>there are decent ones but they always charge ₹2000+ for no reason.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans12')"><span class="emoji">🤌</span>I don't even want graphics. just give me a clean tee and leave me alone.</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans12')"><span class="emoji">🙋</span>I love a good graphic tee — just haven't found one that actually fits my taste here.</div>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="back(12)">←</button>
+        <button class="btn-next" onclick="next(12)">continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="question-slide" id="q13">
+    <div class="q-wrap">
+      <div class="section-tag">now let's fix it</div>
+      <div class="q-num">13</div>
+      <div class="q-text">you spot a tee at a friend's place and you immediately want it. what does it actually look like?</div>
+      <div class="q-sub">not what you usually settle for. the tee you're still looking for.</div>
+      <div class="options" id="ans13">
+        <div class="option-pill" onclick="selectOption(this, 'ans13')">plain solid, perfect weight, zero branding</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans13')">small graphic — something clever, nothing loud</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans13')">oversized and relaxed but looks intentional</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans13')">slightly washed out, like it's already lived in</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans13')">bold print, unapologetic, a whole look</div>
+        <div class="option-pill" onclick="selectOption(this, 'ans13')">something I genuinely haven't found in India yet</div>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="back(13)">←</button>
+        <button class="btn-next" onclick="next(13)">continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="question-slide" id="q14">
+    <div class="q-wrap">
+      <div class="section-tag">the last one, promise</div>
+      <div class="q-num">14</div>
+      <div class="q-text">if you could fix one thing about tees in India that nobody's actually fixed yet — what would it be?</div>
+      <div class="q-sub">this is genuinely the most important question we have. no filter needed.</div>
+      <input type="text" class="q-input" id="ans14" placeholder="go on..." autocomplete="off">
+      <div class="q-nav">
+        <button class="btn-back" onclick="back(14)">←</button>
+        <button class="btn-next" onclick="submitForm()">that's my answer →</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- THANK YOU -->
+<div id="thankyou" style="display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:60px 24px 80px;text-align:center;">
+  <div class="ty-card">
+    <div class="ty-pill">you made it 👕</div>
+    <div class="ty-h">wrong size.<br><span>never again.</span></div>
+    <p class="ty-body">you just gave two guys in Bangalore exactly what they needed — your honest take on every tee that's let you down. we read every single response.</p>
+    <p class="ty-body">we're building the tee that finally gets the size right. and we want you to be the first to know when it's ready.</p>
+    <div class="ty-divider"></div>
+    <div class="cta-label">get early access</div>
+    <div class="cta-headline">be on the list before the tee even exists.</div>
+    <div class="cta-sub">no spam. no "limited time offer!!!" emails. just one message when we launch — and maybe a discount for being here early. that's it.</div>
+    <div class="cta-input-row">
+      <input type="email" class="cta-email" id="cta-email-input" placeholder="your email..." autocomplete="off">
+      <button class="cta-btn" onclick="joinWaitlist()">I'm in →</button>
+    </div>
+    <p class="cta-note">we hate spam as much as bad tees. which is a lot.</p>
+    <div id="cta-done">
+      <div class="done-icon">🤙</div>
+      <p>you're on the list.</p>
+      <span>we'll reach out when it's ready. promise.</span>
+    </div>
+    <p class="ty-footer">wrong size. never again. — that's the whole mission. 👕</p>
+  </div>
+</div>
+
+<script>
+  const TOTAL = 14;
+  let current = 1;
+  const answers = {};
+  const TEXT_QS = [1, 11, 14];
+
+  function updateProgress() {
+    const pct = ((current - 1) / TOTAL) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('q-counter').textContent = current <= TOTAL ? `${current} of ${TOTAL}` : '';
+  }
+
+  function startForm() {
+    document.getElementById('landing').style.display = 'none';
+    document.getElementById('form-container').style.display = 'block';
+    showQuestion(1);
+  }
+
+  function showQuestion(n) {
+    document.querySelectorAll('.question-slide').forEach(s => s.classList.remove('active'));
+    const q = document.getElementById('q' + n);
+    if (q) {
+      q.classList.add('active');
+      q.style.animation = 'none';
+      q.offsetHeight;
+      q.style.animation = '';
+      const inp = q.querySelector('.q-input');
+      if (inp) setTimeout(() => inp.focus(), 300);
+      ensureError(q);
+    }
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function ensureError(slide) {
+    if (!slide.querySelector('.q-error')) {
+      const nav = slide.querySelector('.q-nav');
+      const err = document.createElement('div');
+      err.className = 'q-error';
+      err.id = 'err-' + slide.id;
+      nav.parentNode.insertBefore(err, nav);
+    }
+  }
+
+  function showError(n, msg) {
+    const err = document.getElementById('err-q' + n);
+    if (!err) return;
+    err.textContent = msg || 'please answer this before continuing.';
+    err.classList.add('visible');
+    const slide = document.getElementById('q' + n);
+    const btn = slide ? slide.querySelector('.btn-next') : null;
+    if (btn) {
+      btn.classList.remove('shake');
+      btn.offsetHeight;
+      btn.classList.add('shake');
+      btn.addEventListener('animationend', () => btn.classList.remove('shake'), { once: true });
+    }
+  }
+
+  function clearError(n) {
+    const err = document.getElementById('err-q' + n);
+    if (err) err.classList.remove('visible');
+  }
+
+  function isAnswered(n) {
+    if (TEXT_QS.includes(n)) {
+      const inp = document.getElementById('ans' + n);
+      return inp && inp.value.trim().length > 0;
+    } else {
+      const selected = document.querySelectorAll('#ans' + n + ' .option-pill.selected, #ans' + n + ' .scale-btn.selected');
+      return selected.length > 0;
+    }
+  }
+
+  function saveAnswer(n) {
+    if (TEXT_QS.includes(n)) {
+      const inp = document.getElementById('ans' + n);
+      if (inp) answers['q' + n] = inp.value;
+    } else {
+      const selected = document.querySelectorAll('#ans' + n + ' .option-pill.selected, #ans' + n + ' .scale-btn.selected');
+      answers['q' + n] = Array.from(selected).map(el => el.textContent.trim());
+    }
+  }
+
+  function next(n) {
+    if (!isAnswered(n)) { showError(n); return; }
+    clearError(n);
+    saveAnswer(n);
+    if (n < TOTAL) { current = n + 1; showQuestion(current); }
+  }
+
+  function back(n) {
+    if (n > 1) { clearError(n); current = n - 1; showQuestion(current); }
+  }
+
+  function selectOption(el, groupId) {
+    el.classList.toggle('selected');
+    const qNum = parseInt(groupId.replace('ans', ''));
+    clearError(qNum);
+  }
+
+  function selectScale(el, groupId) {
+    document.querySelectorAll('#' + groupId + ' .scale-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    const qNum = parseInt(groupId.replace('ans', ''));
+    clearError(qNum);
+  }
+
+  // ─── NETLIFY FORM SUBMIT (fetch — stays on same page) ───────────────────────
+
+  function val(key) {
+    const v = answers[key];
+    return Array.isArray(v) ? v.join(', ') : (v || '');
+  }
+
+  function encode(data) {
+    return Object.keys(data)
+      .map(k => encodeURIComponent(k) + '=' + encodeURIComponent(data[k]))
+      .join('&');
+  }
+
+  function submitForm() {
+    if (!isAnswered(14)) {
+      showError(14, 'this one matters most — please share your thought.');
+      return;
+    }
+    saveAnswer(14);
+
+    document.getElementById('form-container').style.display = 'none';
+    document.getElementById('progress-bar').style.width = '100%';
+    document.getElementById('q-counter').textContent = '';
+    document.getElementById('thankyou').style.display = 'flex';
+  }
+
+  function joinWaitlist() {
+    const email = document.getElementById('cta-email-input').value.trim();
+    if (!email || !email.includes('@')) {
+      document.getElementById('cta-email-input').style.borderColor = 'var(--accent)';
+      document.getElementById('cta-email-input').focus();
+      return;
+    }
+
+    // Build payload matching the hidden form fields exactly
+    const payload = encode({
+      'form-name':           'wrong-size-survey',
+      'q1_name':             val('q1'),
+      'q2_tee_count':        val('q2'),
+      'q3_best_tee':         val('q3'),
+      'q4_tee_personality':  val('q4'),
+      'q5_where_you_buy':    val('q5'),
+      'q6_price_range':      val('q6'),
+      'q7_fabric_care':      val('q7'),
+      'q8_sizing_fit':       val('q8'),
+      'q9_bad_purchase':     val('q9'),
+      'q10_nothing_to_wear': val('q10'),
+      'q11_brand_complaint': val('q11'),
+      'q12_graphic_tees':    val('q12'),
+      'q13_dream_tee':       val('q13'),
+      'q14_fix_one_thing':   val('q14'),
+      'email':               email,
+    });
+
+    fetch('/', {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body:    payload,
+    }).catch(() => {});
+
+    // Show done state — stay on page
+    document.querySelector('.cta-input-row').style.display = 'none';
+    document.querySelector('.cta-note').style.display    = 'none';
+    document.getElementById('cta-done').style.display    = 'flex';
+  }
+  // ───────────────────────────────────────────────────────────────────────────
+
+  document.addEventListener('input', function(e) {
+    if (e.target.classList.contains('q-input')) {
+      const slide = e.target.closest('.question-slide');
+      if (slide) {
+        const n = parseInt(slide.id.replace('q', ''));
+        clearError(n);
+      }
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      const active = document.querySelector('.question-slide.active');
+      if (active) {
+        const id = parseInt(active.id.replace('q', ''));
+        if (id === TOTAL) submitForm();
+        else next(id);
+      }
+    }
+  });
+</script>
+</body>
+</html>
